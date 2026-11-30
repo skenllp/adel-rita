@@ -3,7 +3,7 @@ var BRIDE = "Rita";
 var GROOM = "Mohammed Adel";
 var BRIDE_SHORT = "Rita";
 var GROOM_SHORT = "Mohammed Adel";
-var WEDDING = "2026-12-22T11:30:00+05:30"; /* Reception */
+var WEDDING = "2026-12-20T11:30:00+05:30"; /* Nikah */
 var DATE_TEXT = "";
 /* ====================== */
 (function(){
@@ -19,6 +19,24 @@ var DATE_TEXT = "";
 
   var env = document.getElementById("env");
   var music = document.getElementById("bgMusic");
+  var mt = document.getElementById("musicToggle");
+  function syncMusic(){
+    if(!mt||!music) return;
+    var on = !music.paused;
+    mt.classList.toggle("playing",on);
+    mt.setAttribute("aria-pressed",String(on));
+    mt.setAttribute("aria-label",on?"Turn music off":"Turn music on");
+  }
+  if(music){
+    music.addEventListener("play",syncMusic);
+    music.addEventListener("pause",syncMusic);
+  }
+  if(mt&&music){
+    mt.addEventListener("click",function(){
+      if(music.paused){music.play().catch(function(){});}
+      else{music.pause();}
+    });
+  }
   function openEnv(){
     env.classList.add("open");
     document.body.style.overflow="";
@@ -48,12 +66,14 @@ var DATE_TEXT = "";
     ["Su","Mo","Tu","We","Th","Fr","Sa"].forEach(function(d){H+='<div class="h">'+d+'</div>'});
     var first=new Date(2026,11,1).getDay(),n=31;
     for(var i=0;i<first;i++)H+='<div></div>';
-    for(var d=1;d<=n;d++)H+='<div><div class="x'+(d===22?' on':'')+'">'+d+'</div></div>';
+    for(var d=1;d<=n;d++)H+='<div><div class="x'+(d===20?' on':'')+'">'+d+'</div></div>';
     g.innerHTML=H;
     function gcal(title,start,end,loc){return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+start+"/"+end+"&location="+encodeURIComponent(loc)}
-    document.getElementById("addcal").href=gcal("Reception – "+names,"20261222T060000Z","20261222T090000Z","Eventza Convention Centre, MDIT Engineering College Road, Ulliyeri, Kozhikode, Kerala 673323");
+    var nikahUrl=gcal("Nikah – "+names,"20261220T060000Z","20261220T070000Z","Cosmopolitan Convention Centre, Eriyad, Kodungallur");
+    document.getElementById("addcal").href=nikahUrl;
+    var addNikah=document.getElementById("addnikah");if(addNikah)addNikah.href=nikahUrl;
     document.getElementById("addrec").href=gcal("Reception – "+names,"20261222T060000Z","20261222T090000Z","Eventza Convention Centre, MDIT Engineering College Road, Ulliyeri, Kozhikode, Kerala 673323");
-    document.getElementById("adddisco").href=gcal("Mehndi (Theme: Disco) – "+names,"20261218T113000Z","20261218T153000Z","Eventza Convention, Ulliyeri, Kozhikode");
+    document.getElementById("adddisco").href=gcal("Mehndi Night – "+names,"20261218T113000Z","20261218T153000Z","Eventza Convention, Ulliyeri, Kozhikode");
     var c2=document.getElementById("cd2");
     function t2(){var d=new Date(WEDDING)-new Date();if(d<0)d=0;c2.innerHTML=Math.floor(d/864e5)+" days "+Math.floor(d/36e5)%24+" hours "+Math.floor(d/6e4)%60+" min <span class=\"sec\">"+Math.floor(d/1e3)%60+" sec</span>"}
     t2();setInterval(t2,1000);
