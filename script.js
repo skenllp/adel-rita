@@ -49,12 +49,11 @@ var DATE_TEXT = "";
 
   var cd = document.querySelectorAll("#cd b");
   function tick(){
-    if(!WEDDING) return;
+    if(!WEDDING||!cd.length) return;
     var d = new Date(WEDDING) - new Date();
     if(d<0) d=0;
     var v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
-    v.forEach(function(x,i){cd[i].textContent=String(x).padStart(2,"0")});
-    var sb=cd[3];if(sb.dataset.s!==String(v[3])){sb.dataset.s=String(v[3]);sb.classList.remove("pop");void sb.offsetWidth;sb.classList.add("pop")}
+    cd.forEach(function(el,i){el.textContent=String(v[i]).padStart(2,"0")});
   }
   tick(); setInterval(tick,1000);
 
@@ -63,20 +62,23 @@ var DATE_TEXT = "";
 
   (function(){
     var g=document.getElementById("calg"),H="";
-    ["Su","Mo","Tu","We","Th","Fr","Sa"].forEach(function(d){H+='<div class="h">'+d+'</div>'});
+    ["S","M","T","W","T","F","S"].forEach(function(d){H+='<div class="h">'+d+'</div>'});
     var first=new Date(2026,11,1).getDay(),n=31;
     for(var i=0;i<first;i++)H+='<div></div>';
     for(var d=1;d<=n;d++)H+='<div><div class="x'+(d===20?' on':'')+'">'+d+'</div></div>';
     g.innerHTML=H;
     function gcal(title,start,end,loc){return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+start+"/"+end+"&location="+encodeURIComponent(loc)}
     var nikahUrl=gcal("Nikah – "+names,"20261220T060000Z","20261220T070000Z","Cosmopolitan Convention Centre, Eriyad, Kodungallur");
+    var recUrl=gcal("Reception – "+names,"20261222T060000Z","20261222T090000Z","Eventza Convention Centre, MDIT Engineering College Road, Ulliyeri, Kozhikode, Kerala 673323");
     document.getElementById("addcal").href=nikahUrl;
     var addNikah=document.getElementById("addnikah");if(addNikah)addNikah.href=nikahUrl;
-    document.getElementById("addrec").href=gcal("Reception – "+names,"20261222T060000Z","20261222T090000Z","Eventza Convention Centre, MDIT Engineering College Road, Ulliyeri, Kozhikode, Kerala 673323");
+    document.getElementById("addrec").href=recUrl;
     document.getElementById("adddisco").href=gcal("Mehndi Night – "+names,"20261218T113000Z","20261218T153000Z","Eventza Convention, Ulliyeri, Kozhikode");
     var c2=document.getElementById("cd2");
-    function t2(){var d=new Date(WEDDING)-new Date();if(d<0)d=0;c2.innerHTML=Math.floor(d/864e5)+" days "+Math.floor(d/36e5)%24+" hours "+Math.floor(d/6e4)%60+" min <span class=\"sec\">"+Math.floor(d/1e3)%60+" sec</span>"}
-    t2();setInterval(t2,1000);
+    if(c2){
+      function t2(){var d=new Date(WEDDING)-new Date();if(d<0)d=0;c2.innerHTML=Math.floor(d/864e5)+" days "+Math.floor(d/36e5)%24+" hours "+Math.floor(d/6e4)%60+" min <span class=\"sec\">"+Math.floor(d/1e3)%60+" sec</span>"}
+      t2();setInterval(t2,1000);
+    }
   })();
   var wl=document.getElementById("wl"), db=null, LK="wishes_local";
   function show(items){wl.innerHTML="";items.forEach(function(w){var d=document.createElement("div");d.className="wish";var b=document.createElement("b");b.textContent=w.name;var p=document.createElement("p");p.textContent=w.msg;d.appendChild(b);d.appendChild(p);wl.appendChild(d)})}
