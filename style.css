@@ -1065,10 +1065,11 @@ footer h2 {
 
 .wel-quote {
   font-family: var(--head);
-  font-size: 1.38rem;
-  line-height: 1.45;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  max-width: 390px;
   color: var(--ink);
-  margin: 0 0 10px
+  margin: 0 auto 10px
 }
 
 .wel-ref {
