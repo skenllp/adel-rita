@@ -73,7 +73,7 @@ var DATE_TEXT = "";
     document.getElementById("addcal").href=nikahUrl;
     var addNikah=document.getElementById("addnikah");if(addNikah)addNikah.href=nikahUrl;
     document.getElementById("addrec").href=recUrl;
-    document.getElementById("adddisco").href=gcal("Mehndi Night – "+names,"20261218T113000Z","20261218T153000Z","Eventza Convention, Ulliyeri, Kozhikode");
+    document.getElementById("adddisco").href=gcal("Mehendi Night – "+names,"20261218T113000Z","20261218T153000Z","Eventza Convention, Ulliyeri, Kozhikode");
     var c2=document.getElementById("cd2");
     if(c2){
       function t2(){var d=new Date(WEDDING)-new Date();if(d<0)d=0;c2.innerHTML=Math.floor(d/864e5)+" days "+Math.floor(d/36e5)%24+" hours "+Math.floor(d/6e4)%60+" min <span class=\"sec\">"+Math.floor(d/1e3)%60+" sec</span>"}
